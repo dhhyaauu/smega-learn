@@ -1,151 +1,22 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Siswa | SMEGA Learn</title>
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f7ff;
-            color: #26364d;
-        }
-
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            position: fixed;
-            background: linear-gradient(160deg, #3478f6, #2147b8);
-            padding: 27px 17px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 35px;
-            padding: 0 8px;
-        }
-
-        .brand-icon {
-            background: white;
-            color: #2860d8;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            font-size: 20px;
-        }
-
-        .brand h2 {
-            font-size: 18px;
-            margin-bottom: 5px;
-        }
-
-        .brand p {
-            color: #d9e6ff;
-            font-size: 10px;
-        }
-
-        .menu-title {
-            color: #c5d8ff;
-            font-size: 10px;
-            letter-spacing: 1.4px;
-            margin: 0 10px 13px;
-        }
-
-        .menu {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #e1eaff;
-            text-decoration: none;
-            padding: 13px;
-            border-radius: 10px;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .menu i {
-            width: 19px;
-            text-align: center;
-        }
-
-        .menu:hover {
-            background: rgba(255,255,255,.13);
-        }
-
-        .menu.active {
-            background: white;
-            color: #2860d8;
-            font-weight: bold;
-        }
-
-        .sidebar-note {
-            margin-top: auto;
-            padding: 15px;
-            border-radius: 12px;
-            background: rgba(255,255,255,.12);
-            font-size: 11px;
-            line-height: 1.7;
-        }
-
-        .main {
-            margin-left: 250px;
-            padding: 28px;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 7px;
-        }
-
-        .muted {
-            color: #8492a6;
-            font-size: 12px;
-            line-height: 1.7;
-        }
-
-        .profile {
-            background: white;
-            padding: 11px 15px;
-            border: 1px solid #e5edf8;
-            border-radius: 12px;
-            font-size: 12px;
-        }
-
+<x-bk-layout
+    title="Data Siswa"
+    subtitle="Lihat informasi siswa untuk membantu pemantauan dan pembinaan."
+>
+    <x-slot:styles>
         .summary {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
             gap: 14px;
+            width: 100%;
             margin-bottom: 22px;
         }
 
         .summary-card {
+            flex: 1 1 0 !important;
+            width: 33.333% !important;
+            min-width: 0;
             background: white;
             border: 1px solid #e5edf8;
             border-radius: 14px;
@@ -174,6 +45,15 @@
             font-weight: bold;
         }
 
+        .detail-panel {
+            background: white;
+            border: 1px solid #e5edf8;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 20px;
+            min-width: 0;
+        }
+
         .panel {
             background: white;
             border: 1px solid #e5edf8;
@@ -195,7 +75,9 @@
             margin-bottom: 18px;
         }
 
-        select, input, button {
+        .panel select,
+        .panel input,
+        .panel button {
             font-family: inherit;
             font-size: 11px;
             padding: 11px;
@@ -205,29 +87,39 @@
             min-width: 0;
         }
 
-        button {
+        .panel button {
             border: none;
             color: white;
             background: #3478f6;
             cursor: pointer;
         }
 
-        button:hover {
+        .panel button:hover {
             background: #2860d8;
+        }
+
+        .reset-btn {
+            background: #eef4ff;
+            color: #3478f6;
+            border: 1px solid #dce7ff;
+        }
+
+        .reset-btn:hover {
+            background: #dce7ff;
         }
 
         .table-wrap {
             overflow-x: auto;
         }
 
-        table {
+        .panel table {
             width: 100%;
             border-collapse: collapse;
             white-space: nowrap;
             font-size: 11px;
         }
 
-        th {
+        .panel th {
             text-align: left;
             padding: 13px 10px;
             color: #8492a6;
@@ -235,7 +127,7 @@
             font-weight: 600;
         }
 
-        td {
+        .panel td {
             padding: 14px 10px;
             border-bottom: 1px solid #edf1f7;
         }
@@ -243,11 +135,6 @@
         .student-name {
             font-weight: bold;
             margin-bottom: 5px;
-        }
-
-        .student-email {
-            color: #8492a6;
-            font-size: 10px;
         }
 
         .class-badge {
@@ -259,20 +146,20 @@
         }
 
         .detail-btn {
-            color: #3478f6;
-            background: #eef4ff;
-            padding: 8px 10px;
-            border-radius: 7px;
-            font-size: 10px;
+            color: #3478f6 !important;
+            background: #eef4ff !important;
+            padding: 8px 10px !important;
+            border-radius: 7px !important;
+            font-size: 10px !important;
         }
 
         .detail-btn:hover {
-            background: #dce7ff;
+            background: #dce7ff !important;
         }
 
         .empty {
             text-align: center;
-            padding: 25px;
+            padding: 25px !important;
             color: #8492a6;
         }
 
@@ -286,115 +173,152 @@
             margin-top: 16px;
         }
 
-        @media (max-width: 1100px) {
-            .summary {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
 
+        .detail-header h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .detail-field {
+            padding: 15px;
+            background: #f7f9fd;
+            border: 1px solid #e5edf8;
+            border-radius: 10px;
+        }
+
+        .detail-field label {
+            display: block;
+            color: #8492a6;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .detail-field p {
+            font-size: 13px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border-radius: 8px;
+            background: #eef4ff;
+            color: #3478f6;
+            font-size: 11px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #dce7ff;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .pagination > span {
+            color: #8492a6;
+            padding: 0;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .pagination > div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .pagination > div a,
+        .pagination > div span {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .pagination > div a:hover {
+            background: #f1f5f9;
+        }
+
+        .pagination > div span[aria-disabled="true"] {
+            background: #edf1f7 !important;
+            color: #8492a6 !important;
+        }
+
+        @media (max-width: 1100px) {
             .filters {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 700px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
+            .summary {
+                flex-wrap: wrap !important;
             }
 
-            .sidebar-note {
-                margin-top: 18px;
+            .summary-card {
+                flex: 1 1 calc(50% - 7px) !important;
+                width: calc(50% - 7px) !important;
             }
 
-            .main {
-                margin-left: 0;
-                padding: 18px;
+            .filters,
+            .detail-grid {
+                grid-template-columns: 1fr;
             }
 
-            .topbar {
+            .detail-header {
                 align-items: flex-start;
                 flex-direction: column;
             }
 
-            .summary,
-            .filters {
-                grid-template-columns: 1fr;
+            .pagination {
+                align-items: flex-start;
+                flex-direction: column;
             }
         }
-    </style>
-</head>
-<body>
+    </x-slot:styles>
 
-<aside class="sidebar">
-    <div class="brand">
-        <div class="brand-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <div>
-            <h2>SMEGA Learn</h2>
-            <p>Learning Management System</p>
-        </div>
-    </div>
-
-    <div class="menu-title">MENU BK</div>
-
-    <a href="/bk/dashboard" class="menu">
-        <i class="fa-solid fa-house"></i> Dashboard
-    </a>
-
-    <a href="/bk/kehadiran" class="menu">
-        <i class="fa-solid fa-calendar-check"></i> Kehadiran
-    </a>
-
-    <a href="/bk/data-siswa" class="menu active">
-        <i class="fa-solid fa-users"></i> Data Siswa
-    </a>
-
-    <a href="/bk/riwayat-presensi" class="menu">
-        <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Presensi
-    </a>
-
-    <a href="/bk/tren-kehadiran" class="menu">
-        <i class="fa-solid fa-chart-line"></i> Tren Kehadiran
-    </a>
-
-    <a href="/bk/tindak-lanjut" class="menu">
-        <i class="fa-solid fa-clipboard-list"></i> Tindak Lanjut
-    </a>
-
-    <a href="/bk/laporan" class="menu">
-        <i class="fa-solid fa-file-export"></i> Laporan
-    </a>
-
-    <div class="sidebar-note">
-        <i class="fa-solid fa-circle-info"></i>
-        <strong> SMEGA Learn</strong><br>
-        Pemantauan kehadiran dan pembinaan siswa.
-    </div>
-</aside>
-
-<main class="main">
-    <header class="topbar">
-        <div>
-            <h1>Data Siswa</h1>
-            <p class="muted">
-                Lihat informasi siswa untuk membantu pemantauan dan pembinaan.
-            </p>
-        </div>
-
-        <div class="profile">
-            <i class="fa-solid fa-user-tie"></i> Guru BK
-        </div>
-    </header>
-
+    {{-- Ringkasan Data Siswa --}}
     <section class="summary">
         <div class="summary-card">
             <div class="summary-icon">
                 <i class="fa-solid fa-users"></i>
             </div>
-            <div class="summary-label">Total Siswa Contoh</div>
-            <div class="summary-number" id="totalSiswa">6</div>
+            <div class="summary-label">Total Siswa</div>
+            <div class="summary-number">{{ $totalSiswa }}</div>
         </div>
 
         <div class="summary-card">
@@ -402,51 +326,118 @@
                 <i class="fa-solid fa-school"></i>
             </div>
             <div class="summary-label">Jumlah Kelas</div>
-            <div class="summary-number" id="totalKelas">3</div>
+            <div class="summary-number">{{ $totalKelas }}</div>
         </div>
 
         <div class="summary-card">
             <div class="summary-icon">
-                <i class="fa-solid fa-user-check"></i>
+                <i class="fa-solid fa-code"></i>
             </div>
-            <div class="summary-label">Jurusan</div>
-            <div class="summary-number" id="totalJurusan">2</div>
+            <div class="summary-label">Jumlah Jurusan</div>
+            <div class="summary-number">{{ $totalJurusan }}</div>
         </div>
     </section>
 
+    {{-- Detail Siswa --}}
+    <section class="detail-panel" id="detailSiswa" hidden>
+        <div class="detail-header">
+            <div>
+                <h3>
+                    <i class="fa-solid fa-user-graduate"></i>
+                    Detail Siswa
+                </h3>
+                <p class="muted">Informasi siswa dari database.</p>
+            </div>
+
+            <button type="button" class="back-btn" onclick="kembaliKeDataSiswa()">
+                <i class="fa-solid fa-arrow-left"></i>
+                Kembali ke Data Siswa
+            </button>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-field">
+                <label>Nama Siswa</label>
+                <p id="detailNama">-</p>
+            </div>
+
+            <div class="detail-field">
+                <label>Nomor Induk Siswa (NIS)</label>
+                <p id="detailNis">-</p>
+            </div>
+
+            <div class="detail-field">
+                <label>Kelas</label>
+                <p id="detailKelas">-</p>
+            </div>
+
+            <div class="detail-field">
+                <label>Jurusan</label>
+                <p id="detailJurusan">-</p>
+            </div>
+
+            <div class="detail-field">
+                <label>Jenis Kelamin</label>
+                <p id="detailGender">-</p>
+            </div>
+
+            <div class="detail-field">
+                <label>Nomor Telepon</label>
+                <p id="detailTelepon">-</p>
+            </div>
+        </div>
+    </section>
+
+    {{-- Tabel dan Filter Siswa --}}
     <section class="panel">
-        <h3><i class="fa-solid fa-filter"></i> Cari dan Filter Siswa</h3>
+        <h3>
+            <i class="fa-solid fa-filter"></i>
+            Cari dan Filter Siswa
+        </h3>
 
-        <form class="filters" id="filterForm">
-            <select id="filterKelas" aria-label="Filter kelas">
+        <form class="filters" id="filterForm"
+            action="{{ route('bk.data-siswa') }}" method="GET">
+
+            <select name="kelas" id="filterKelas" aria-label="Filter kelas">
                 <option value="">Semua Kelas</option>
-                <option value="XI RPL 1">XI RPL 1</option>
-                <option value="XI RPL 2">XI RPL 2</option>
-                <option value="XI TKJ 1">XI TKJ 1</option>
+                @foreach ($daftarKelas as $namaKelas)
+                    <option value="{{ $namaKelas }}"
+                        {{ $kelas === $namaKelas ? 'selected' : '' }}>
+                        {{ $namaKelas }}
+                    </option>
+                @endforeach
             </select>
 
-            <select id="filterJurusan" aria-label="Filter jurusan">
+            <select name="jurusan" id="filterJurusan" aria-label="Filter jurusan">
                 <option value="">Semua Jurusan</option>
-                <option value="RPL">RPL</option>
-                <option value="TKJ">TKJ</option>
+                @foreach ($daftarJurusan as $namaJurusan)
+                    <option value="{{ $namaJurusan }}"
+                        {{ $jurusan === $namaJurusan ? 'selected' : '' }}>
+                        {{ $namaJurusan }}
+                    </option>
+                @endforeach
             </select>
 
-            <input type="search" id="filterNama"
+            <input type="search" name="cari" id="filterNama"
+                value="{{ $cari }}"
                 placeholder="Cari nama atau NIS siswa..."
                 aria-label="Cari nama atau NIS">
 
             <button type="submit">
-                <i class="fa-solid fa-magnifying-glass"></i> Cari
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Cari
             </button>
 
-            <button type="button" id="resetFilter"
-                style="background:#eef4ff;color:#3478f6;border:1px solid #dce7ff;">
+            <a href="{{ route('bk.data-siswa') }}"
+                class="back-btn reset-btn"
+                style="justify-content:center;">
                 Reset
-            </button>
+            </a>
         </form>
 
         <p class="muted" style="margin-bottom:15px;">
-            Data berikut merupakan contoh tampilan, belum diambil dari database.
+            Menampilkan {{ $siswa->count() }} data pada halaman ini
+            dari {{ $totalSiswa }} siswa sesuai filter.
         </p>
 
         <div class="table-wrap">
@@ -463,179 +454,138 @@
                     </tr>
                 </thead>
 
-                <tbody id="studentRows">
-                    <tr data-nis="1001" data-nama="Andi Saputra"
-                        data-kelas="XI RPL 1" data-jurusan="RPL">
-                        <td>1</td>
-                        <td>1001</td>
-                        <td><div class="student-name">Andi Saputra</div></td>
-                        <td><span class="class-badge">XI RPL 1</span></td>
-                        <td>RPL</td>
-                        <td>Laki-laki</td>
-                        <td>
-                            <button type="button" class="detail-btn"
-                                data-info="NIS: 1001 | Kelas: XI RPL 1 | Jurusan: RPL | Jenis kelamin: Laki-laki">
-                                Lihat
-                            </button>
-                        </td>
-                    </tr>
+                <tbody>
+                    @forelse ($siswa as $index => $dataSiswa)
+                        @php
+                            $gender = $dataSiswa->jenis_kelamin ?? '-';
 
-                    <tr data-nis="1002" data-nama="Budi Santoso"
-                        data-kelas="XI RPL 2" data-jurusan="RPL">
-                        <td>2</td>
-                        <td>1002</td>
-                        <td><div class="student-name">Budi Santoso</div></td>
-                        <td><span class="class-badge">XI RPL 2</span></td>
-                        <td>RPL</td>
-                        <td>Laki-laki</td>
-                        <td>
-                            <button type="button" class="detail-btn"
-                                data-info="NIS: 1002 | Kelas: XI RPL 2 | Jurusan: RPL | Jenis kelamin: Laki-laki">
-                                Lihat
-                            </button>
-                        </td>
-                    </tr>
+                            if (strtolower($gender) === 'l') {
+                                $gender = 'Laki-laki';
+                            } elseif (strtolower($gender) === 'p') {
+                                $gender = 'Perempuan';
+                            }
+                        @endphp
 
-                    <tr data-nis="1003" data-nama="Citra Lestari"
-                        data-kelas="XI TKJ 1" data-jurusan="TKJ">
-                        <td>3</td>
-                        <td>1003</td>
-                        <td><div class="student-name">Citra Lestari</div></td>
-                        <td><span class="class-badge">XI TKJ 1</span></td>
-                        <td>TKJ</td>
-                        <td>Perempuan</td>
-                        <td>
-                            <button type="button" class="detail-btn"
-                                data-info="NIS: 1003 | Kelas: XI TKJ 1 | Jurusan: TKJ | Jenis kelamin: Perempuan">
-                                Lihat
-                            </button>
-                        </td>
-                    </tr>
-
-                    <tr data-nis="1004" data-nama="Dinda Putri"
-                        data-kelas="XI RPL 1" data-jurusan="RPL">
-                        <td>4</td>
-                        <td>1004</td>
-                        <td><div class="student-name">Dinda Putri</div></td>
-                        <td><span class="class-badge">XI RPL 1</span></td>
-                        <td>RPL</td>
-                        <td>Perempuan</td>
-                        <td>
-                            <button type="button" class="detail-btn"
-                                data-info="NIS: 1004 | Kelas: XI RPL 1 | Jurusan: RPL | Jenis kelamin: Perempuan">
-                                Lihat
-                            </button>
-                        </td>
-                    </tr>
-
-                    <tr data-nis="1005" data-nama="Eko Prasetyo"
-                        data-kelas="XI RPL 2" data-jurusan="RPL">
-                        <td>5</td>
-                        <td>1005</td>
-                        <td><div class="student-name">Eko Prasetyo</div></td>
-                        <td><span class="class-badge">XI RPL 2</span></td>
-                        <td>RPL</td>
-                        <td>Laki-laki</td>
-                        <td>
-                            <button type="button" class="detail-btn"
-                                data-info="NIS: 1005 | Kelas: XI RPL 2 | Jurusan: RPL | Jenis kelamin: Laki-laki">
-                                Lihat
-                            </button>
-                        </td>
-                    </tr>
-
-                    <tr data-nis="1006" data-nama="Fajar Ramadhan"
-                        data-kelas="XI TKJ 1" data-jurusan="TKJ">
-                        <td>6</td>
-                        <td>1006</td>
-                        <td><div class="student-name">Fajar Ramadhan</div></td>
-                        <td><span class="class-badge">XI TKJ 1</span></td>
-                        <td>TKJ</td>
-                        <td>Laki-laki</td>
-                        <td>
-                            <button type="button" class="detail-btn"
-                                data-info="NIS: 1006 | Kelas: XI TKJ 1 | Jurusan: TKJ | Jenis kelamin: Laki-laki">
-                                Lihat
-                            </button>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>{{ $siswa->firstItem() + $index }}</td>
+                            <td>{{ $dataSiswa->nis ?: '-' }}</td>
+                            <td>
+                                <div class="student-name">
+                                    {{ $dataSiswa->nama_lengkap }}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="class-badge">
+                                    {{ $dataSiswa->kelas ?: '-' }}
+                                </span>
+                            </td>
+                            <td>{{ $dataSiswa->jurusan ?: '-' }}</td>
+                            <td>{{ $gender }}</td>
+                            <td>
+                                <button type="button"
+                                    class="detail-btn"
+                                    data-nama="{{ $dataSiswa->nama_lengkap }}"
+                                    data-nis="{{ $dataSiswa->nis }}"
+                                    data-kelas="{{ $dataSiswa->kelas }}"
+                                    data-jurusan="{{ $dataSiswa->jurusan }}"
+                                    data-gender="{{ $gender }}"
+                                    data-telepon="{{ $dataSiswa->no_telepon }}">
+                                    Lihat
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="empty">
+                                <i class="fa-solid fa-user-slash"></i>
+                                <br><br>
+                                Data siswa tidak ditemukan.
+                                <br>
+                                Coba ubah kata pencarian atau filter.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
 
-        <p class="muted" id="filterInfo" style="margin-top:15px;">
-            Menampilkan 6 data siswa contoh.
-        </p>
+        {{-- Pagination --}}
+        <div class="pagination">
+            <span>
+                @if ($siswa->total() > 0)
+                    Menampilkan {{ $siswa->firstItem() }}–{{ $siswa->lastItem() }}
+                    dari {{ $siswa->total() }} siswa
+                @else
+                    Tidak ada data yang ditampilkan
+                @endif
+            </span>
+
+            <div>
+                @if ($siswa->onFirstPage())
+                    <span aria-disabled="true">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </span>
+                @else
+                    <a href="{{ $siswa->previousPageUrl() }}"
+                        aria-label="Halaman sebelumnya">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                @endif
+
+                @if ($siswa->hasMorePages())
+                    <a href="{{ $siswa->nextPageUrl() }}"
+                        aria-label="Halaman berikutnya">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                @else
+                    <span aria-disabled="true">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                @endif
+            </div>
+        </div>
 
         <div class="note">
             <i class="fa-solid fa-circle-info"></i>
-            Data siswa akan menggunakan data sebenarnya setelah dihubungkan
-            dengan database SMEGA Learn.
+            Data siswa ditampilkan berdasarkan informasi yang tersimpan
+            di database SMEGA Learn.
         </div>
     </section>
-</main>
 
-<script>
-    const form = document.getElementById('filterForm');
-    const rows = Array.from(document.querySelectorAll('#studentRows tr'));
+    {{-- JavaScript Detail Siswa --}}
+    <script>
+        document.querySelectorAll('.detail-btn').forEach(function (button) {
+            button.addEventListener('click', function () {
+                document.getElementById('detailNama').textContent =
+                    button.dataset.nama || '-';
 
-    function filterSiswa() {
-        const kelas = document.getElementById('filterKelas').value;
-        const jurusan = document.getElementById('filterJurusan').value;
-        const nama = document.getElementById('filterNama').value
-            .trim().toLowerCase();
+                document.getElementById('detailNis').textContent =
+                    button.dataset.nis || '-';
 
-        let jumlah = 0;
-        const kelasDitemukan = new Set();
-        const jurusanDitemukan = new Set();
+                document.getElementById('detailKelas').textContent =
+                    button.dataset.kelas || '-';
 
-        rows.forEach(function (row) {
-            const cocokKelas =
-                !kelas || row.dataset.kelas === kelas;
+                document.getElementById('detailJurusan').textContent =
+                    button.dataset.jurusan || '-';
 
-            const cocokJurusan =
-                !jurusan || row.dataset.jurusan === jurusan;
+                document.getElementById('detailGender').textContent =
+                    button.dataset.gender || '-';
 
-            const cocokNama =
-                !nama ||
-                row.dataset.nama.toLowerCase().includes(nama) ||
-                row.dataset.nis.includes(nama);
+                document.getElementById('detailTelepon').textContent =
+                    button.dataset.telepon || '-';
 
-            const tampil = cocokKelas && cocokJurusan && cocokNama;
+                document.getElementById('detailSiswa').hidden = false;
 
-            row.style.display = tampil ? '' : 'none';
-
-            if (tampil) {
-                jumlah++;
-                kelasDitemukan.add(row.dataset.kelas);
-                jurusanDitemukan.add(row.dataset.jurusan);
-            }
+                document.getElementById('detailSiswa').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
         });
 
-        document.getElementById('totalSiswa').textContent = jumlah;
-        document.getElementById('totalKelas').textContent = kelasDitemukan.size;
-        document.getElementById('totalJurusan').textContent = jurusanDitemukan.size;
+        function kembaliKeDataSiswa() {
+            document.getElementById('detailSiswa').hidden = true;
+        }
+    </script>
 
-        document.getElementById('filterInfo').textContent =
-            'Menampilkan ' + jumlah + ' data siswa contoh.';
-    }
-
-    form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        filterSiswa();
-    });
-
-    document.getElementById('resetFilter').addEventListener('click', function () {
-        form.reset();
-        filterSiswa();
-    });
-
-    document.querySelectorAll('.detail-btn').forEach(function (button) {
-        button.addEventListener('click', function () {
-            alert(button.dataset.info);
-        });
-    });
-</script>
-
-</body>
-</html>
+</x-bk-layout>

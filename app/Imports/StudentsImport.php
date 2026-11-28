@@ -4,14 +4,12 @@ namespace App\Imports;
 
 use App\Models\Student;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\SkipsOnError;
 use Maatwebsite\Excel\Concerns\SkipsErrors;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
-use Maatwebsite\Excel\Concerns\WithCustomCsvSettings;
 
 class StudentsImport implements ToModel, WithHeadingRow, SkipsOnError, WithBatchInserts, WithChunkReading
 {
@@ -30,35 +28,46 @@ class StudentsImport implements ToModel, WithHeadingRow, SkipsOnError, WithBatch
         return 100;
     }
 
-public function model(array $row): \Illuminate\Database\Eloquent\Model|array|null
+    public function model(array $row): \Illuminate\Database\Eloquent\Model|array|null
     {
+        // Normalisasi keys - handle berbagai format header
+        $normalized = [];
+        foreach ($row as $key => $value) {
+            // Convert ke lowercase, replace spasi/titik jadi underscore
+            $cleanKey = strtolower(str_replace([' ', '.'], '_', trim($key)));
+            $normalized[$cleanKey] = $value;
+        }
+
+        // Ambil data dari normalized array
+        $nis = $normalized['nis'] ?? null;
+        $email = $normalized['email'] ?? null;
+
         // Skip baris kosong
-        if (empty($row['nis']) || empty($row['email'])) {
+        if (empty($nis) || empty($email)) {
             return null;
         }
 
-        // Normalisasi: ambil no telepon dengan berbagai kemungkinan key
-        $noTelepon = $row['no_telepon']
-            ?? $row['no__telepon']
-            ?? $row['no_telepon_']
-            ?? $row['notelepon']
+        // Ambil no telepon dengan berbagai kemungkinan key
+        $noTelepon = $normalized['no__telepon'] 
+            ?? $normalized['no_telepon'] 
+            ?? $normalized['notelepon']
             ?? null;
 
         // Skip duplikat
-        if (User::where('email', $row['email'])->exists()) {
+        if (User::where('email', $email)->exists()) {
             $this->skippedCount++;
             return null;
         }
-        if (Student::where('nis', (string) $row['nis'])->exists()) {
+        if (Student::where('nis', (string) $nis)->exists()) {
             $this->skippedCount++;
             return null;
         }
 
-        // Buat akun user
+        // Buat akun user - password = NIS (auto-hashed by model)
         $user = User::create([
-            'name'      => $row['nama_lengkap'],
-            'email'     => $row['email'],
-            'password'  => Hash::make((string) $row['nis'], ['rounds' => 4]),
+            'name'      => $normalized['nama_lengkap'] ?? '',
+            'email'     => $email,
+            'password'  => (string) $nis,
             'role'      => 'siswa',
             'is_active' => true,
         ]);
@@ -67,13 +76,13 @@ public function model(array $row): \Illuminate\Database\Eloquent\Model|array|nul
 
         return new Student([
             'user_id'       => $user->id,
-            'nis'           => (string) $row['nis'],
-            'nisn'          => (string) $row['nisn'],
-            'nama_lengkap'  => $row['nama_lengkap'],
-            'jenis_kelamin' => $row['jenis_kelamin'],
-            'tingkat'       => $row['tingkat'],
-            'jurusan'       => $row['jurusan'],
-            'kelas'         => $row['kelas'],
+            'nis'           => (string) $nis,
+            'nisn'          => (string) ($normalized['nisn'] ?? ''),
+            'nama_lengkap'  => $normalized['nama_lengkap'] ?? '',
+            'jenis_kelamin' => $normalized['jenis_kelamin'] ?? '',
+            'tingkat'       => $normalized['tingkat'] ?? '',
+            'jurusan'       => $normalized['jurusan'] ?? '',
+            'kelas'         => $normalized['kelas'] ?? '',
             'no_telepon'    => $noTelepon ? (string) $noTelepon : null,
         ]);
     }

@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Teacher extends Model
+{
+    protected $table = 'teachers';
+
+    public $timestamps = true;
+
+    protected $fillable = [
+    'user_id',
+    'nip',
+    'name',
+    'gender',
+    'phone',
+    'email',
+    'status',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}

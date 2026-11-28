@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('school_calendar', function (Blueprint $table) {
             $table->id();
+            $table->date('tanggal');
+            $table->string('keterangan');
+            $table->enum('jenis', ['libur', 'kegiatan', 'ujian'])->default('libur');
             $table->timestamps();
         });
     }

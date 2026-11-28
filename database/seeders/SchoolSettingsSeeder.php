@@ -10,8 +10,8 @@ class SchoolSettingsSeeder extends Seeder
     public function run(): void
     {
         DB::table('school_settings')->insertOrIgnore([
-            'school_latitude'  => -6.200000,
-            'school_longitude' => 106.816666,
+            'school_latitude'  => -7.40386100,
+            'school_longitude' => 109.34694400,
             'radius_meter'     => 100,
             'max_accuracy'     => 30,
             'created_at'       => now(),

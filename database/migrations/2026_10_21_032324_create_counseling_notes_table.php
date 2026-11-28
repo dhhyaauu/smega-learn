@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,20 +7,35 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('counseling_notes', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('student_id')
+                ->constrained('students')
+                ->cascadeOnDelete();
+
+            $table->foreignId('teacher_id')
+                ->nullable()
+                ->constrained('teachers')
+                ->nullOnDelete();
+
+            $table->string('problem_type', 100);
+            $table->text('note');
+
+            $table->enum('status', [
+                'Belum Ditangani',
+                'Dalam Proses',
+                'Selesai'
+            ])->default('Belum Ditangani');
+
+            $table->date('follow_up_date')->nullable();
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('counseling_notes');

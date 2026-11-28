@@ -1,145 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tren Kehadiran | SMEGA Learn</title>
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f7ff;
-            color: #26364d;
-        }
-
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            position: fixed;
-            background: linear-gradient(160deg, #3478f6, #2147b8);
-            padding: 27px 17px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 35px;
-            padding: 0 8px;
-        }
-
-        .brand-icon {
-            background: white;
-            color: #2860d8;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            font-size: 20px;
-        }
-
-        .brand h2 {
-            font-size: 18px;
-            margin-bottom: 5px;
-        }
-
-        .brand p {
-            color: #d9e6ff;
-            font-size: 10px;
-        }
-
-        .menu-title {
-            color: #c5d8ff;
-            font-size: 10px;
-            letter-spacing: 1.4px;
-            margin: 0 10px 13px;
-        }
-
-        .menu {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #e1eaff;
-            text-decoration: none;
-            padding: 13px;
-            border-radius: 10px;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .menu i {
-            width: 19px;
-            text-align: center;
-        }
-
-        .menu:hover {
-            background: rgba(255,255,255,.13);
-        }
-
-        .menu.active {
-            background: white;
-            color: #2860d8;
-            font-weight: bold;
-        }
-
-        .sidebar-note {
-            margin-top: auto;
-            padding: 15px;
-            border-radius: 12px;
-            background: rgba(255,255,255,.12);
-            font-size: 11px;
-            line-height: 1.7;
-        }
-
-        .main {
-            margin-left: 250px;
-            padding: 28px;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 7px;
-        }
-
-        .muted {
-            color: #8492a6;
-            font-size: 12px;
-            line-height: 1.7;
-        }
-
-        .profile {
-            background: white;
-            padding: 11px 15px;
-            border: 1px solid #e5edf8;
-            border-radius: 12px;
-            font-size: 12px;
-            white-space: nowrap;
-        }
-
+<x-bk-layout
+    title="Tren Kehadiran"
+    subtitle="Pantau perkembangan kehadiran siswa berdasarkan periode dan kelas."
+>
+    <x-slot:styles>
         .panel {
             background: white;
             border: 1px solid #e5edf8;
@@ -161,7 +25,8 @@
             margin-top: 18px;
         }
 
-        select, button {
+        .panel select,
+        .panel button {
             font-family: inherit;
             font-size: 11px;
             padding: 11px;
@@ -171,14 +36,14 @@
             min-width: 0;
         }
 
-        button {
+        .panel button {
             border: none;
             color: white;
             background: #3478f6;
             cursor: pointer;
         }
 
-        button:hover {
+        .panel button:hover {
             background: #2860d8;
         }
 
@@ -314,27 +179,6 @@
         }
 
         @media (max-width: 700px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-            }
-
-            .sidebar-note {
-                margin-top: 18px;
-            }
-
-            .main {
-                margin-left: 0;
-                padding: 18px;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .summary,
             .filters,
             .insight-list {
                 grid-template-columns: 1fr;
@@ -344,90 +188,38 @@
                 height: 250px;
             }
         }
-    </style>
-</head>
-<body>
+    </x-slot:styles>
 
-<aside class="sidebar">
-    <div class="brand">
-        <div class="brand-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <div>
-            <h2>SMEGA Learn</h2>
-            <p>Learning Management System</p>
-        </div>
-    </div>
-
-    <div class="menu-title">MENU BK</div>
-
-    <a href="/bk/dashboard" class="menu">
-        <i class="fa-solid fa-house"></i> Dashboard
-    </a>
-
-    <a href="/bk/kehadiran" class="menu">
-        <i class="fa-solid fa-calendar-check"></i> Kehadiran
-    </a>
-
-    <a href="/bk/data-siswa" class="menu">
-        <i class="fa-solid fa-users"></i> Data Siswa
-    </a>
-
-    <a href="/bk/riwayat-presensi" class="menu">
-        <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Presensi
-    </a>
-
-    <a href="/bk/tren-kehadiran" class="menu active">
-        <i class="fa-solid fa-chart-line"></i> Tren Kehadiran
-    </a>
-
-    <a href="/bk/tindak-lanjut" class="menu">
-        <i class="fa-solid fa-clipboard-list"></i> Tindak Lanjut
-    </a>
-
-    <a href="/bk/laporan" class="menu">
-        <i class="fa-solid fa-file-export"></i> Laporan
-    </a>
-
-    <div class="sidebar-note">
-        <i class="fa-solid fa-circle-info"></i>
-        <strong> SMEGA Learn</strong><br>
-        Pemantauan kehadiran dan pembinaan siswa.
-    </div>
-</aside>
-
-<main class="main">
-    <header class="topbar">
-        <div>
-            <h1>Tren Kehadiran</h1>
-            <p class="muted">
-                Pantau perkembangan kehadiran siswa berdasarkan periode dan kelas.
-            </p>
-        </div>
-
-        <div class="profile">
-            <i class="fa-solid fa-user-tie"></i> Guru BK
-        </div>
-    </header>
-
+    {{-- FILTER TREN KEHADIRAN --}}
     <section class="panel">
         <h3><i class="fa-solid fa-filter"></i> Filter Tren Kehadiran</h3>
         <p class="muted">
             Pilih periode dan kelas untuk melihat ringkasan data kehadiran.
         </p>
 
-        <form class="filters" id="filterForm">
-            <select id="filterPeriode" aria-label="Pilih periode">
-                <option value="mingguan">7 Hari Terakhir</option>
-                <option value="bulanan">Bulanan</option>
-                <option value="semester">Semester</option>
+        <form class="filters" id="filterForm" method="GET"
+            action="{{ route('bk.tren-kehadiran') }}">
+
+            <select id="filterPeriode" name="periode" aria-label="Pilih periode">
+                <option value="mingguan" {{ $periode === 'mingguan' ? 'selected' : '' }}>
+                    7 Hari Terakhir
+                </option>
+                <option value="bulanan" {{ $periode === 'bulanan' ? 'selected' : '' }}>
+                    30 Hari Terakhir
+                </option>
+                <option value="semester" {{ $periode === 'semester' ? 'selected' : '' }}>
+                    Semester
+                </option>
             </select>
 
-            <select id="filterKelas" aria-label="Pilih kelas">
+            <select id="filterKelas" name="kelas" aria-label="Pilih kelas">
                 <option value="">Semua Kelas</option>
-                <option value="XI RPL 1">XI RPL 1</option>
-                <option value="XI RPL 2">XI RPL 2</option>
-                <option value="XI TKJ 1">XI TKJ 1</option>
+                @foreach ($daftarKelas as $namaKelas)
+                    <option value="{{ $namaKelas }}"
+                        {{ $kelas === $namaKelas ? 'selected' : '' }}>
+                        {{ $namaKelas }}
+                    </option>
+                @endforeach
             </select>
 
             <button type="submit">
@@ -436,14 +228,15 @@
         </form>
     </section>
 
+    {{-- RINGKASAN KEHADIRAN --}}
     <section class="summary">
         <div class="summary-card">
             <div class="summary-icon">
                 <i class="fa-solid fa-calendar-check"></i>
             </div>
             <div class="summary-label">Persentase Kehadiran</div>
-            <div class="summary-number" id="persentaseHadir">85%</div>
-            <div class="summary-description">Rata-rata data contoh</div>
+            <div class="summary-number">{{ $persentaseHadir }}%</div>
+            <div class="summary-description">Hadir dan terlambat</div>
         </div>
 
         <div class="summary-card">
@@ -451,8 +244,8 @@
                 <i class="fa-solid fa-user-check"></i>
             </div>
             <div class="summary-label">Hadir</div>
-            <div class="summary-number" id="jumlahHadir">51</div>
-            <div class="summary-description">Catatan kehadiran</div>
+            <div class="summary-number">{{ $jumlahHadir }}</div>
+            <div class="summary-description">Catatan hadir tepat waktu</div>
         </div>
 
         <div class="summary-card">
@@ -460,7 +253,7 @@
                 <i class="fa-solid fa-clock"></i>
             </div>
             <div class="summary-label">Terlambat</div>
-            <div class="summary-number" id="jumlahTerlambat">5</div>
+            <div class="summary-number">{{ $jumlahTerlambat }}</div>
             <div class="summary-description">Catatan keterlambatan</div>
         </div>
 
@@ -469,11 +262,12 @@
                 <i class="fa-solid fa-user-xmark"></i>
             </div>
             <div class="summary-label">Tidak Hadir</div>
-            <div class="summary-number" id="jumlahTidakHadir">4</div>
+            <div class="summary-number">{{ $jumlahIzinSakit + $jumlahAlpa }}</div>
             <div class="summary-description">Izin, sakit, atau alpa</div>
         </div>
     </section>
 
+    {{-- GRAFIK KEHADIRAN --}}
     <section class="chart-grid">
         <div class="panel">
             <div class="chart-title">
@@ -483,7 +277,10 @@
                         Perubahan persentase kehadiran dari waktu ke waktu.
                     </p>
                 </div>
-                <span class="chart-label" id="labelPeriode">Mingguan</span>
+
+                <span class="chart-label" id="labelPeriode">
+                    {{ $periode === 'mingguan' ? 'Mingguan' : ($periode === 'bulanan' ? 'Bulanan' : 'Semester') }}
+                </span>
             </div>
 
             <div class="chart-box">
@@ -496,7 +293,7 @@
                 <div>
                     <h3>Komposisi Presensi</h3>
                     <p class="muted">
-                        Perbandingan status kehadiran.
+                        Perbandingan status kehadiran pada periode terpilih.
                     </p>
                 </div>
             </div>
@@ -507,6 +304,7 @@
         </div>
     </section>
 
+    {{-- RINGKASAN PEMANTAUAN --}}
     <section class="panel">
         <h3><i class="fa-solid fa-lightbulb"></i> Ringkasan Pemantauan</h3>
         <p class="muted">
@@ -518,7 +316,7 @@
                 <i class="fa-solid fa-arrow-trend-up"></i>
                 <h4>Perkembangan Kehadiran</h4>
                 <p id="insightHadir">
-                    Persentase kehadiran pada data contoh mencapai 85%.
+                    Persentase kehadiran pada periode ini adalah {{ $persentaseHadir }}%.
                 </p>
             </div>
 
@@ -526,7 +324,7 @@
                 <i class="fa-solid fa-clock"></i>
                 <h4>Perhatian Keterlambatan</h4>
                 <p id="insightTerlambat">
-                    Terdapat 5 catatan keterlambatan pada data contoh.
+                    Terdapat {{ $jumlahTerlambat }} catatan keterlambatan pada periode ini.
                 </p>
             </div>
 
@@ -542,196 +340,93 @@
 
         <div class="note">
             <i class="fa-solid fa-circle-info"></i>
-            Grafik dan angka di halaman ini masih menggunakan data contoh.
-            Hasil sebenarnya akan ditampilkan setelah fitur terhubung dengan database presensi.
+            Grafik dan ringkasan menggunakan catatan presensi yang tersimpan di database
+            sesuai periode dan kelas yang dipilih.
         </div>
     </section>
-</main>
 
-<script>
-    /*
-      Data berikut hanya contoh tampilan.
-      Angka dapat diganti dengan data dari database saat backend tersedia.
-    */
+    @push('scripts')
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    const dataTren = {
-        mingguan: {
-            label: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum'],
-            semua: [82, 86, 80, 88, 85],
-            kelas: {
-                'XI RPL 1': [85, 88, 82, 90, 87],
-                'XI RPL 2': [78, 82, 79, 85, 81],
-                'XI TKJ 1': [83, 87, 80, 89, 86]
-            }
-        },
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
 
-        bulanan: {
-            label: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
-            semua: [80, 84, 82, 88],
-            kelas: {
-                'XI RPL 1': [83, 87, 85, 90],
-                'XI RPL 2': [76, 80, 78, 84],
-                'XI TKJ 1': [81, 85, 83, 89]
-            }
-        },
+                const labelGrafik = {{ Illuminate\Support\Js::from($labelGrafik) }};
+                const dataGrafik = {{ Illuminate\Support\Js::from($dataGrafik) }};
 
-        semester: {
-            label: ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
-            semua: [78, 81, 83, 85, 87, 89],
-            kelas: {
-                'XI RPL 1': [80, 83, 86, 88, 90, 92],
-                'XI RPL 2': [74, 78, 80, 83, 85, 87],
-                'XI TKJ 1': [79, 82, 84, 86, 88, 90]
-            }
-        }
-    };
+                const dataStatus = {{ Illuminate\Support\Js::from([
+                    $jumlahHadir,
+                    $jumlahTerlambat,
+                    $jumlahIzinSakit,
+                    $jumlahAlpa
+                ]) }};
 
-    const dataStatus = {
-        '': [51, 5, 2, 2],
-        'XI RPL 1': [18, 2, 1, 1],
-        'XI RPL 2': [17, 2, 1, 1],
-        'XI TKJ 1': [16, 1, 0, 0]
-    };
-
-    const namaStatus = ['Hadir', 'Terlambat', 'Izin/Sakit', 'Alpa'];
-
-    const trenCtx = document.getElementById('trenChart');
-    const statusCtx = document.getElementById('statusChart');
-
-    const trenChart = new Chart(trenCtx, {
-        type: 'line',
-        data: {
-            labels: dataTren.mingguan.label,
-            datasets: [{
-                label: 'Kehadiran (%)',
-                data: dataTren.mingguan.semua,
-                borderColor: '#3478f6',
-                backgroundColor: 'rgba(52,120,246,0.12)',
-                fill: true,
-                tension: 0.35,
-                borderWidth: 3,
-                pointRadius: 4,
-                pointBackgroundColor: '#3478f6'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    min: 0,
-                    max: 100,
-                    ticks: {
-                        callback: function (value) {
-                            return value + '%';
+                // Grafik Tren Kehadiran
+                new Chart(document.getElementById('trenChart'), {
+                    type: 'line',
+                    data: {
+                        labels: labelGrafik,
+                        datasets: [{
+                            label: 'Kehadiran (%)',
+                            data: dataGrafik,
+                            borderColor: '#3478f6',
+                            backgroundColor: 'rgba(52,120,246,0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#3478f6'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                min: 0,
+                                max: 100,
+                                ticks: {
+                                    callback: value => value + '%'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
                         }
                     }
-                }
-            },
-            plugins: {
-                legend: {
-                    display: false
-                }
-            }
-        }
-    });
+                });
 
-    const statusChart = new Chart(statusCtx, {
-        type: 'doughnut',
-        data: {
-            labels: namaStatus,
-            datasets: [{
-                data: dataStatus[''],
-                backgroundColor: [
-                    '#3478f6',
-                    '#f5b942',
-                    '#55b8a5',
-                    '#f07878'
-                ],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        padding: 16,
-                        usePointStyle: true,
-                        font: {
-                            size: 10
+                // Grafik Komposisi Presensi
+                new Chart(document.getElementById('statusChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Hadir', 'Terlambat', 'Izin/Sakit', 'Alpa'],
+                        datasets: [{
+                            data: dataStatus,
+                            backgroundColor: [
+                                '#3478f6',
+                                '#f59e0b',
+                                '#10b981',
+                                '#ef4444'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
                         }
                     }
-                }
-            }
-        }
-    });
+                });
 
-    function terapkanFilter() {
-        const periode = document.getElementById('filterPeriode').value;
-        const kelas = document.getElementById('filterKelas').value;
+            });
+        </script>
+    @endpush
 
-        const dataPeriode = dataTren[periode];
-
-        let dataGrafik = kelas
-            ? dataPeriode.kelas[kelas]
-            : dataPeriode.semua;
-
-        trenChart.data.labels = dataPeriode.label;
-        trenChart.data.datasets[0].data = dataGrafik;
-        trenChart.update();
-
-        const status = dataStatus[kelas];
-        const total = status.reduce(function (jumlah, nilai) {
-            return jumlah + nilai;
-        }, 0);
-
-        const jumlahHadir = status[0];
-        const jumlahTerlambat = status[1];
-        const jumlahTidakHadir = status[2] + status[3];
-
-        const persentase = total > 0
-            ? Math.round((jumlahHadir / total) * 100)
-            : 0;
-
-        document.getElementById('persentaseHadir').textContent =
-            persentase + '%';
-
-        document.getElementById('jumlahHadir').textContent = jumlahHadir;
-        document.getElementById('jumlahTerlambat').textContent =
-            jumlahTerlambat;
-        document.getElementById('jumlahTidakHadir').textContent =
-            jumlahTidakHadir;
-
-        document.getElementById('labelPeriode').textContent =
-            periode === 'mingguan' ? 'Mingguan'
-            : periode === 'bulanan' ? 'Bulanan'
-            : 'Semester';
-
-        statusChart.data.datasets[0].data = status;
-        statusChart.update();
-
-        document.getElementById('insightHadir').textContent =
-            'Persentase kehadiran berdasarkan ringkasan data contoh adalah '
-            + persentase + '%.';
-
-        document.getElementById('insightTerlambat').textContent =
-            'Terdapat ' + jumlahTerlambat
-            + ' catatan keterlambatan pada data contoh.';
-    }
-
-    document.getElementById('filterForm').addEventListener(
-        'submit',
-        function (event) {
-            event.preventDefault();
-            terapkanFilter();
-        }
-    );
-
-    terapkanFilter();
-</script>
-
-</body>
-</html>
+</x-bk-layout>

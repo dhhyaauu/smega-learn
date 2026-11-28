@@ -1,174 +1,20 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan | SMEGA Learn</title>
+<x-bk-layout title="Laporan Kehadiran" subtitle="Rekap dan cetak laporan presensi siswa.">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f3f7ff;
-            color: #26364d;
-        }
-
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            position: fixed;
-            background: linear-gradient(160deg, #3478f6, #2147b8);
-            padding: 27px 17px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 35px;
-            padding: 0 8px;
-        }
-
-        .brand-icon {
-            background: white;
-            color: #2860d8;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-
-        .brand h2 {
-            font-size: 18px;
-            margin-bottom: 5px;
-        }
-
-        .brand p {
-            color: #d9e6ff;
-            font-size: 10px;
-        }
-
-        .menu-title {
-            color: #c5d8ff;
-            font-size: 10px;
-            letter-spacing: 1.4px;
-            margin: 0 10px 13px;
-        }
-
-        .menu {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #e1eaff;
-            text-decoration: none;
-            padding: 13px;
-            border-radius: 10px;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .menu i {
-            width: 19px;
-            text-align: center;
-        }
-
-        .menu:hover {
-            background: rgba(255,255,255,.13);
-        }
-
-        .menu.active {
-            background: white;
-            color: #2860d8;
-            font-weight: bold;
-        }
-
-        .sidebar-note {
-            margin-top: auto;
-            padding: 15px;
-            border-radius: 12px;
-            background: rgba(255,255,255,.12);
-            font-size: 11px;
-            line-height: 1.7;
-        }
-
-        .main {
-            margin-left: 250px;
-            padding: 28px;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .topbar h1 {
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-
-        .topbar p {
-            color: #7a899e;
-            font-size: 13px;
-        }
-
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: white;
-            border: 1px solid #e5edf8;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 12px;
-        }
-
-        .profile-icon {
-            width: 35px;
-            height: 35px;
-            background: #e8efff;
-            color: #3478f6;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-        }
-
-        .notice {
-            background: #fff8e7;
-            border: 1px solid #f4dfaa;
-            color: #88651c;
-            padding: 13px 16px;
-            border-radius: 10px;
-            font-size: 12px;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
-
+    <x-slot name="styles">
         .summary {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
             gap: 16px;
+            width: 100%;
             margin-bottom: 22px;
         }
 
         .summary-card {
+            flex: 1 1 0 !important;
+            width: 25% !important;
+            min-width: 0;
             background: white;
             border: 1px solid #e5edf8;
             border-radius: 14px;
@@ -179,6 +25,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             margin-bottom: 18px;
         }
 
@@ -190,6 +37,7 @@
         .summary-icon {
             width: 38px;
             height: 38px;
+            flex-shrink: 0;
             border-radius: 11px;
             display: grid;
             place-items: center;
@@ -205,14 +53,6 @@
         .summary-card small {
             color: #8996a9;
             font-size: 11px;
-        }
-
-        .panel {
-            background: white;
-            border: 1px solid #e5edf8;
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 22px;
         }
 
         .panel-heading {
@@ -231,6 +71,10 @@
         .panel-heading p {
             color: #8996a9;
             font-size: 12px;
+        }
+
+        .print-title {
+            display: none;
         }
 
         .filters {
@@ -257,6 +101,7 @@
             background: white;
             color: #26364d;
             font-size: 12px;
+            font-family: inherit;
         }
 
         .field input:focus,
@@ -273,6 +118,12 @@
             margin-bottom: 18px;
         }
 
+        .action-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .button {
             border: none;
             padding: 11px 15px;
@@ -283,6 +134,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            font-family: inherit;
         }
 
         .button-primary {
@@ -299,33 +151,8 @@
             color: #2860d8;
         }
 
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
-        th {
-            text-align: left;
-            background: #f5f8ff;
-            color: #728198;
-            padding: 14px 12px;
-            font-size: 11px;
-            white-space: nowrap;
-        }
-
-        td {
-            padding: 15px 12px;
-            border-bottom: 1px solid #edf1f7;
-            font-size: 12px;
-        }
-
-        tbody tr:hover {
-            background: #fafcff;
+        .button-light:hover {
+            background: #dce8ff;
         }
 
         .status {
@@ -334,11 +161,17 @@
             border-radius: 20px;
             font-size: 10px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .hadir {
             background: #dcfce7;
             color: #15803d;
+        }
+
+        .terlambat {
+            background: #ffedd5;
+            color: #c2410c;
         }
 
         .izin {
@@ -356,10 +189,9 @@
             color: #b91c1c;
         }
 
-        .empty {
-            text-align: center;
-            padding: 30px;
-            color: #8996a9;
+        .belum-ada-status {
+            background: #e5e7eb;
+            color: #374151;
         }
 
         .report-footer {
@@ -369,35 +201,14 @@
             margin-top: 16px;
         }
 
-        @media (max-width: 1000px) {
-            .summary {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
         @media (max-width: 700px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-            }
-
-            .sidebar-note {
-                margin-top: 18px;
-            }
-
-            .main {
-                margin-left: 0;
-                padding: 18px;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
             .summary {
-                grid-template-columns: 1fr;
+                flex-wrap: wrap !important;
+            }
+
+            .summary-card {
+                flex: 1 1 calc(50% - 16px) !important;
+                width: calc(50% - 16px) !important;
             }
 
             .filters {
@@ -405,310 +216,289 @@
             }
         }
 
+        .notice {
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            line-height: 1.6;
+            padding: 12px 15px;
+        }
+
+        .notice i {
+            font-size: 12px;
+        }
+
         @media print {
+            @page {
+                size: A4 landscape;
+                margin: 15mm;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
             .sidebar,
-            .profile,
+            .profile-area,
             .notice,
+            .summary,
             .filters,
             .actions,
+            .report-footer,
             .no-print {
                 display: none !important;
             }
 
-            body {
-                background: white;
-                color: black;
-            }
-
             .main {
-                margin: 0;
-                padding: 0;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
             }
 
-            .panel,
-            .summary-card {
-                border: 1px solid #ddd;
-                break-inside: avoid;
+            .panel {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: white !important;
             }
 
-            .summary {
-                grid-template-columns: repeat(4, 1fr);
+            .panel-heading {
+                display: block !important;
+                margin-bottom: 18px !important;
+            }
+
+            .panel-heading > div:first-child {
+                display: none !important;
+            }
+
+            .print-title {
+                display: block !important;
+                margin-bottom: 18px !important;
+            }
+
+            .print-title h2 {
+                font-size: 18px !important;
+                color: black !important;
+                margin-bottom: 5px !important;
+            }
+
+            .print-title p {
+                font-size: 11px !important;
+                color: #555 !important;
+            }
+
+            .table-wrap {
+                width: 100% !important;
+                overflow: visible !important;
+            }
+
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 10px !important;
+            }
+
+            th,
+            td {
+                border: 1px solid #ccc !important;
+                padding: 8px !important;
+                color: black !important;
+                background: white !important;
             }
 
             th {
                 background: #eee !important;
-                color: black;
+                font-weight: bold !important;
             }
 
-            .report-footer {
-                color: black;
+            tr {
+                break-inside: avoid !important;
+            }
+
+            .status {
+                display: inline !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: black !important;
+                font-size: 10px !important;
+                font-weight: 400 !important;
+                box-shadow: none !important;
             }
         }
-    </style>
-</head>
+    </x-slot>
 
-<body>
+    <div class="notice">
+        <i class="fa-solid fa-circle-info"></i>
+        Laporan menampilkan data presensi yang tersimpan di database. Gunakan filter untuk melihat data tertentu.
+    </div>
 
-    <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-icon">
-                <i class="fa-solid fa-graduation-cap"></i>
+    <section class="summary">
+        <div class="summary-card">
+            <div class="summary-top">
+                <p>Total Data Presensi</p>
+                <div class="summary-icon">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
             </div>
+            <h2 id="totalData">0</h2>
+            <small>Data sesuai filter</small>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <p>Hadir</p>
+                <div class="summary-icon" style="background:#dcfce7;color:#15803d;">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+            </div>
+            <h2 id="totalHadir">0</h2>
+            <small>Presensi tepat waktu</small>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <p>Izin dan Sakit</p>
+                <div class="summary-icon" style="background:#fef3c7;color:#92400e;">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+            </div>
+            <h2 id="totalIzinSakit">0</h2>
+            <small>Presensi dengan keterangan</small>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <p>Tanpa Keterangan</p>
+                <div class="summary-icon" style="background:#fee2e2;color:#b91c1c;">
+                    <i class="fa-solid fa-user-xmark"></i>
+                </div>
+            </div>
+            <h2 id="totalAlpha">0</h2>
+            <small>Presensi berstatus alpha</small>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
             <div>
-                <h2>SMEGA Learn</h2>
-                <p>Learning Management System</p>
+                <h2>
+                    <i class="fa-solid fa-filter" style="color:#3478f6;"></i>
+                    Filter Laporan
+                </h2>
+                <p>Atur data berdasarkan kelas, status, dan tanggal.</p>
             </div>
         </div>
 
-        <div class="menu-title">MENU BK</div>
-
-        <a href="/bk/dashboard" class="menu">
-            <i class="fa-solid fa-house"></i> Dashboard
-        </a>
-
-        <a href="/bk/kehadiran" class="menu">
-            <i class="fa-solid fa-calendar-check"></i> Kehadiran
-        </a>
-
-        <a href="/bk/data-siswa" class="menu">
-            <i class="fa-solid fa-users"></i> Data Siswa
-        </a>
-
-        <a href="/bk/riwayat-presensi" class="menu">
-            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Presensi
-        </a>
-
-        <a href="/bk/tren-kehadiran" class="menu">
-            <i class="fa-solid fa-chart-line"></i> Tren Kehadiran
-        </a>
-
-        <a href="/bk/tindak-lanjut" class="menu">
-            <i class="fa-solid fa-clipboard-list"></i> Tindak Lanjut
-        </a>
-
-        <a href="/bk/laporan" class="menu active">
-            <i class="fa-solid fa-file-export"></i> Laporan
-        </a>
-
-        <div class="sidebar-note">
-            <i class="fa-solid fa-circle-info"></i>
-            <strong> SMEGA Learn</strong><br>
-            Pemantauan kehadiran dan pembinaan siswa.
-        </div>
-    </aside>
-
-    <main class="main">
-        <header class="topbar">
-            <div>
-                <h1>Laporan Kehadiran</h1>
-                <p>Rekap dan cetak laporan presensi siswa.</p>
-            </div>
-
-            <div class="profile">
-                <div class="profile-icon">
-                    <i class="fa-solid fa-user-tie"></i>
-                </div>
-                <div>
-                    <strong>Guru BK</strong>
-                    <p style="color:#8996a9; margin-top:4px;">Bimbingan Konseling</p>
-                </div>
-            </div>
-        </header>
-
-        <div class="notice">
-            <i class="fa-solid fa-circle-info"></i>
-            Data pada halaman ini masih berupa contoh untuk tampilan. Data belum terhubung ke database aplikasi.
+        <div class="print-title">
+            <h2>Laporan Presensi Siswa</h2>
+            <p>SMKN 1 Purbalingga - SMEGA Learn</p>
         </div>
 
-        <section class="summary">
-            <div class="summary-card">
-                <div class="summary-top">
-                    <p>Total Data Presensi</p>
-                    <div class="summary-icon">
-                        <i class="fa-solid fa-clipboard-list"></i>
-                    </div>
-                </div>
-                <h2 id="totalData">8</h2>
-                <small>Data pada laporan</small>
+        <div class="filters">
+            <div class="field">
+                <label for="filterKelas">Kelas</label>
+                <select id="filterKelas">
+                    <option value="">Semua Kelas</option>
+                    @foreach (collect($dataPresensi)->pluck('kelas')->filter()->unique()->sort() as $kelas)
+                        <option value="{{ $kelas }}">{{ $kelas }}</option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="summary-card">
-                <div class="summary-top">
-                    <p>Hadir</p>
-                    <div class="summary-icon" style="background:#dcfce7;color:#15803d;">
-                        <i class="fa-solid fa-user-check"></i>
-                    </div>
-                </div>
-                <h2 id="totalHadir">3</h2>
-                <small>Siswa berstatus hadir</small>
+            <div class="field">
+                <label for="filterStatus">Status Kehadiran</label>
+                <select id="filterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Terlambat">Terlambat</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Alpha">Alpha</option>
+                    <option value="Belum Ada Status">Belum Ada Status</option>
+                </select>
             </div>
 
-            <div class="summary-card">
-                <div class="summary-top">
-                    <p>Izin dan Sakit</p>
-                    <div class="summary-icon" style="background:#fef3c7;color:#92400e;">
-                        <i class="fa-solid fa-envelope"></i>
-                    </div>
-                </div>
-                <h2 id="totalIzinSakit">3</h2>
-                <small>Presensi dengan keterangan</small>
+            <div class="field">
+                <label for="filterTanggal">Tanggal Presensi</label>
+                <input type="date" id="filterTanggal">
             </div>
+        </div>
 
-            <div class="summary-card">
-                <div class="summary-top">
-                    <p>Tanpa Keterangan</p>
-                    <div class="summary-icon" style="background:#fee2e2;color:#b91c1c;">
-                        <i class="fa-solid fa-user-xmark"></i>
-                    </div>
-                </div>
-                <h2 id="totalAlpha">2</h2>
-                <small>Siswa berstatus alpha</small>
-            </div>
-        </section>
+        <div class="actions">
+            <button type="button" class="button button-light" onclick="resetFilter()">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset Filter
+            </button>
 
-        <section class="panel">
-            <div class="panel-heading">
-                <div>
-                    <h2><i class="fa-solid fa-filter" style="color:#3478f6;"></i> Filter Laporan</h2>
-                    <p>Atur data berdasarkan kelas, status, dan tanggal.</p>
-                </div>
-            </div>
-
-            <div class="filters">
-                <div class="field">
-                    <label for="filterKelas">Kelas</label>
-                    <select id="filterKelas">
-                        <option value="">Semua Kelas</option>
-                        <option value="XI RPL 1">XI RPL 1</option>
-                        <option value="XI RPL 2">XI RPL 2</option>
-                        <option value="XI TKJ 1">XI TKJ 1</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="filterStatus">Status Kehadiran</label>
-                    <select id="filterStatus">
-                        <option value="">Semua Status</option>
-                        <option value="Hadir">Hadir</option>
-                        <option value="Izin">Izin</option>
-                        <option value="Sakit">Sakit</option>
-                        <option value="Alpha">Alpha</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="filterTanggal">Tanggal Presensi</label>
-                    <input type="date" id="filterTanggal">
-                </div>
-            </div>
-
-            <div class="actions">
-                <button type="button" class="button button-light" onclick="resetFilter()">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Filter
+            <div class="action-group">
+                <button type="button" class="button button-light" onclick="cetakLaporan()">
+                    <i class="fa-solid fa-print"></i>
+                    Cetak Laporan
                 </button>
 
-                <button type="button" class="button button-primary" onclick="cetakLaporan()">
-                    <i class="fa-solid fa-print"></i> Cetak Laporan
+                <button type="button" class="button button-primary" onclick="eksporExcel()">
+                    <i class="fa-solid fa-file-excel"></i>
+                    Ekspor Excel
                 </button>
             </div>
+        </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Siswa</th>
-                            <th>NIS</th>
-                            <th>Kelas</th>
-                            <th>Tanggal</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Siswa</th>
+                        <th>NIS</th>
+                        <th>Kelas</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
 
-                    <tbody id="tabelLaporan"></tbody>
-                </table>
-            </div>
+                <tbody id="tabelLaporan"></tbody>
+            </table>
+        </div>
 
-            <div class="report-footer">
-                Menampilkan <span id="jumlahTampil">8</span> data presensi
-            </div>
-        </section>
-    </main>
+        <div class="report-footer">
+            Menampilkan <span id="jumlahTampil">0</span> data presensi
+        </div>
+    </section>
 
     <script>
-        // Data contoh, belum berasal dari database.
-        const dataPresensi = [
-            {
-                nama: "Andi Saputra",
-                nis: "1001",
-                kelas: "XI RPL 1",
-                tanggal: "2026-10-19",
-                status: "Hadir"
-            },
-            {
-                nama: "Budi Santoso",
-                nis: "1002",
-                kelas: "XI RPL 2",
-                tanggal: "2026-10-19",
-                status: "Alpha"
-            },
-            {
-                nama: "Citra Lestari",
-                nis: "1003",
-                kelas: "XI TKJ 1",
-                tanggal: "2026-10-19",
-                status: "Izin"
-            },
-            {
-                nama: "Dinda Putri",
-                nis: "1004",
-                kelas: "XI RPL 1",
-                tanggal: "2026-10-20",
-                status: "Hadir"
-            },
-            {
-                nama: "Eko Prasetyo",
-                nis: "1005",
-                kelas: "XI RPL 2",
-                tanggal: "2026-10-20",
-                status: "Sakit"
-            },
-            {
-                nama: "Fajar Ramadhan",
-                nis: "1006",
-                kelas: "XI TKJ 1",
-                tanggal: "2026-10-20",
-                status: "Alpha"
-            },
-            {
-                nama: "Gita Amelia",
-                nis: "1007",
-                kelas: "XI RPL 1",
-                tanggal: "2026-10-21",
-                status: "Hadir"
-            },
-            {
-                nama: "Hendra Wijaya",
-                nis: "1008",
-                kelas: "XI RPL 2",
-                tanggal: "2026-10-21",
-                status: "Izin"
-            }
-        ];
-
+        const dataPresensi = @json($dataPresensi);
         const tabel = document.getElementById("tabelLaporan");
 
-        function tampilkanLaporan() {
+        function ambilDataFilter() {
             const kelas = document.getElementById("filterKelas").value;
             const status = document.getElementById("filterStatus").value;
             const tanggal = document.getElementById("filterTanggal").value;
 
-            const hasil = dataPresensi.filter(function(data) {
+            return dataPresensi.filter(function(data) {
                 return (!kelas || data.kelas === kelas) &&
                        (!status || data.status === status) &&
                        (!tanggal || data.tanggal === tanggal);
             });
+        }
 
+        function formatTanggal(tanggal) {
+            if (!tanggal) return "-";
+
+            const bagian = tanggal.split("-");
+            return bagian.length === 3
+                ? bagian[2] + "-" + bagian[1] + "-" + bagian[0]
+                : tanggal;
+        }
+
+        function tampilkanLaporan() {
+            const hasil = ambilDataFilter();
             tabel.innerHTML = "";
 
             if (hasil.length === 0) {
@@ -722,38 +512,55 @@
                 `;
             } else {
                 hasil.forEach(function(data, index) {
-                    let kelasStatus = data.status.toLowerCase();
+                    const kelasStatus = String(data.status || "Belum Ada Status")
+                        .toLowerCase()
+                        .replace(/\s+/g, "-");
 
-                    tabel.innerHTML += `
-                        <tr>
-                            <td>${index + 1}</td>
-                            <td><strong>${data.nama}</strong></td>
-                            <td>${data.nis}</td>
-                            <td>${data.kelas}</td>
-                            <td>${formatTanggal(data.tanggal)}</td>
-                            <td>
-                                <span class="status ${kelasStatus}">
-                                    ${data.status}
-                                </span>
-                            </td>
-                        </tr>
-                    `;
+                    const baris = document.createElement("tr");
+
+                    const nilai = [
+                        index + 1,
+                        data.nama || "-",
+                        data.nis || "-",
+                        data.kelas || "-",
+                        formatTanggal(data.tanggal),
+                        data.status || "Belum Ada Status"
+                    ];
+
+                    nilai.forEach(function(teks, kolom) {
+                        const td = document.createElement("td");
+
+                        if (kolom === 1) {
+                            const strong = document.createElement("strong");
+                            strong.textContent = teks;
+                            td.appendChild(strong);
+                        } else if (kolom === 5) {
+                            const span = document.createElement("span");
+                            span.className = "status " + kelasStatus;
+                            span.textContent = teks;
+                            td.appendChild(span);
+                        } else {
+                            td.textContent = teks;
+                        }
+
+                        baris.appendChild(td);
+                    });
+
+                    tabel.appendChild(baris);
                 });
             }
 
             document.getElementById("jumlahTampil").textContent = hasil.length;
             document.getElementById("totalData").textContent = hasil.length;
+
             document.getElementById("totalHadir").textContent =
                 hasil.filter(data => data.status === "Hadir").length;
+
             document.getElementById("totalIzinSakit").textContent =
-                hasil.filter(data => data.status === "Izin" || data.status === "Sakit").length;
+                hasil.filter(data => ["Izin", "Sakit"].includes(data.status)).length;
+
             document.getElementById("totalAlpha").textContent =
                 hasil.filter(data => data.status === "Alpha").length;
-        }
-
-        function formatTanggal(tanggal) {
-            const bagian = tanggal.split("-");
-            return bagian[2] + "-" + bagian[1] + "-" + bagian[0];
         }
 
         function resetFilter() {
@@ -763,16 +570,74 @@
             tampilkanLaporan();
         }
 
+        function eksporExcel() {
+            const hasil = ambilDataFilter();
+
+            if (hasil.length === 0) {
+                alert("Tidak ada data presensi untuk diekspor.");
+                return;
+            }
+
+            const kolom = [
+                "No.",
+                "Nama Siswa",
+                "NIS",
+                "Kelas",
+                "Tanggal",
+                "Status"
+            ];
+
+            const baris = hasil.map(function(data, index) {
+                return [
+                    index + 1,
+                    data.nama || "-",
+                    data.nis || "-",
+                    data.kelas || "-",
+                    formatTanggal(data.tanggal),
+                    data.status || "Belum Ada Status"
+                ];
+            });
+
+            function escapeCSV(nilai) {
+                return '"' + String(nilai).replace(/"/g, '""') + '"';
+            }
+
+            const isiCSV = [kolom, ...baris]
+                .map(baris => baris.map(escapeCSV).join(";"))
+                .join("\r\n");
+
+            const file = new Blob(
+                ["\uFEFF" + isiCSV],
+                { type: "text/csv;charset=utf-8;" }
+            );
+
+            const url = URL.createObjectURL(file);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "laporan-presensi-smega-learn.csv";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(url);
+        }
+
         function cetakLaporan() {
             window.print();
         }
 
-        document.getElementById("filterKelas").addEventListener("change", tampilkanLaporan);
-        document.getElementById("filterStatus").addEventListener("change", tampilkanLaporan);
-        document.getElementById("filterTanggal").addEventListener("change", tampilkanLaporan);
+        document.getElementById("filterKelas")
+            .addEventListener("change", tampilkanLaporan);
+
+        document.getElementById("filterStatus")
+            .addEventListener("change", tampilkanLaporan);
+
+        document.getElementById("filterTanggal")
+            .addEventListener("change", tampilkanLaporan);
 
         tampilkanLaporan();
     </script>
 
-</body>
-</html>
+</x-bk-layout>
